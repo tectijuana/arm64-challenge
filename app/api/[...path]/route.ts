@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { getChatGPTUser } from "../../chatgpt-auth";
 import { bankCommit,catalog,correctStoredChallenge,curated,limits,makeChallenge,sourceLink } from "../../../lib/challenge";
 import type { Assignment, Dashboard, Jornada, Profile, Submission } from "../../../lib/contracts";
+import { overallGrade } from "../../../lib/overall-grade";
 import { documentation, tijuana } from "../../../lib/display";
 import { pdf } from "../../../lib/receipts";
 import { attemptCharged, evaluationLabel, sqlNow } from "../../../lib/evaluation-state";
@@ -56,7 +57,7 @@ async function dashboard(profile:Profile, viewer:Profile, admin:boolean):Promise
     return {...correctStoredChallenge(challenge),assignmentId:x.id,day:x.day,position:x.position,attempts:x.attempts,best:x.best};
   });
   const submissions = await all<Submission>("SELECT "+submissionFields+joined+" WHERE a.profile=? ORDER BY s.received DESC",profile.id);
-  return { profile,viewer:viewer.name,admin,ownerDemo:demo,days:openDays,assignments,submissions,settings:await settings(),evaluator:await evaluatorConnected(profile.id) };
+  return { profile,viewer:viewer.name,admin,ownerDemo:demo,days:openDays,assignments,submissions,overall:overallGrade(days,submissions,now()),settings:await settings(),evaluator:await evaluatorConnected(profile.id) };
 }
 
 async function getProfile(userId:string,email:string) {

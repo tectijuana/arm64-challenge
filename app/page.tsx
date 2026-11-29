@@ -7,6 +7,7 @@ import { api, textDownload } from "./client";
 import { evaluationLabel } from "../lib/evaluation-state";
 import { sourceFileError } from "../lib/uploads";
 import type { Dashboard, Submission } from "../lib/contracts";
+import { OverallGradePanel } from "./overall-grade";
 import { TeacherPanel } from "./teacher";
 
 const mainNav=[
@@ -210,8 +211,7 @@ export default function Page(){
   const activeLabel=[...mainNav,...teacherNav].find(([id])=>id===view)?.[1]||"Inicio";
   const count=data?.assignments.length??0;
   const delivered=new Set(data?.submissions.map(s=>s.assignment)).size;
-  const scored=data?.assignments.filter(x=>x.best!==null)??[];
-  const grade=scored.length?Math.round(scored.reduce((sum,x)=>sum+(x.best??0),0)/scored.length):null;
+
   const deadline=data?.days.find(d=>d.number===day)?.closes;
   return <div className="shell">
     {navOpen&&<button className="overlay" onClick={()=>setNavOpen(false)} aria-label="Cerrar navegación"/>}
@@ -236,8 +236,9 @@ export default function Page(){
         {view==="dashboard"&&<>
           <section className="welcome"><div><span className="eyebrow">PANEL DEL ESTUDIANTE</span><h2>Bienvenido, {data.profile.name}</h2><p>{data.profile.control} · {data.ownerDemo?"Prueba privada de la jornada 01":"Convocatoria de Lenguajes de Interfaz"}</p></div><button className="secondary" onClick={()=>navigate("guide")}><BookOpen size={16}/> Ver guía y rúbrica</button></section>
           <section className="metrics" aria-label="Resumen de tu avance">
-            {[[ListChecks,"Desafíos asignados",count+"/40"],[FileCode2,"Ejercicios entregados",delivered],[Activity,"Pendientes",Math.max(0,count-delivered)],[GraduationCap,"Promedio disponible",grade===null?"—":grade+"/100"]].map(([Metric,label,value])=>{const Icon=Metric as typeof Activity;return <div className="panel metric" key={String(label)}><span className="icon-tile"><Icon size={18}/></span><div><span>{String(label)}</span><strong>{String(value)}</strong></div></div>;})}
+            {[[ListChecks,"Desafíos asignados",count+"/40"],[FileCode2,"Ejercicios entregados",delivered],[Activity,"Pendientes",Math.max(0,count-delivered)],[GraduationCap,"Promedio general / 40",data.overall.average.toFixed(2)+"/100"]].map(([Metric,label,value])=>{const Icon=Metric as typeof Activity;return <div className="panel metric" key={String(label)}><span className="icon-tile"><Icon size={18}/></span><div><span>{String(label)}</span><strong>{String(value)}</strong></div></div>;})}
           </section>
+          <OverallGradePanel overall={data.overall} onRefresh={()=>void refresh()}/>
         </>}
         {(view==="dashboard"||view==="jornada")&&<>
           <div className="panel journey"><div className="section-title"><div><h3>Jornadas</h3><p>{data.ownerDemo?"Jornada 01 disponible en el piloto":deadline?"Cierre: "+tijuana.format(new Date(deadline))+" · Tijuana":"Horario oficial de Tijuana"}</p></div><span className="badge green"><span/> {delivered}/40 entregados</span></div><div className="day-list">{Array.from({length:8},(_,i)=>{

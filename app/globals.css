@@ -158,3 +158,9 @@ footer span:first-child{display:flex;align-items:center;gap:6px}
 .documentary-reminder{margin:12px 0}
 .documentary-reminder p{margin:4px 0 7px}
 .documentary-reminder button+button{margin-left:14px}
+
+.overall-grade{margin-block:18px}
+.overall-value{font-size:1.6rem}
+.overall-counts{display:flex;gap:24px;flex-wrap:wrap;margin-block:14px}
+.overall-counts dd{margin:4px 0;font-size:1.25rem;font-weight:700}
+.overall-grade summary{cursor:pointer}

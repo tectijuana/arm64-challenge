@@ -1,3 +1,4 @@
+import type { OverallGrade } from "./overall-grade";
 import type { Challenge } from "./challenge";
 
 export type Profile = { id:string; email:string; name:string; control:string; role:string; active:number };
@@ -11,5 +12,5 @@ export type Submission = {
 };
 export type Dashboard = {
   profile:Profile; admin:boolean; viewer:string; ownerDemo:boolean; days:Jornada[]; assignments:Assignment[];
-  submissions:Submission[]; settings:{attempts:number; bytes:number; students:number}; evaluator:boolean;
+  overall:OverallGrade; submissions:Submission[]; settings:{attempts:number; bytes:number; students:number}; evaluator:boolean;
 };

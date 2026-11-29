@@ -1,3 +1,6 @@
+<img width="1895" height="1065" alt="image" src="https://github.com/user-attachments/assets/10e3b4ff-6c9b-46bc-9490-05cab62eca0d" />
+
+
 # ARM64 Challenge — TecNM
 
 👋 **¡Bienvenido!** Este es el portal académico de **Lenguajes de Interfaz** del TecNM Campus Tijuana: una plataforma para **asignar, entregar y evaluar ejercicios de ensamblador ARM64** (AArch64 en Raspberry Pi OS).

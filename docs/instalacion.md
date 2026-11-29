@@ -87,8 +87,8 @@ Cada prueba termina con una línea `PASS: ...` si todo está bien.
 
 El portal funciona localmente sin evaluador: las entregas quedan en cola. La evaluación técnica real corre en una Raspberry Pi 5 con Raspberry Pi OS de 64 bits, Docker y gVisor (`runsc`).
 
-- [Cómo funciona la evaluación](evaluador.md)
-- [Instalación en la Pi 5 y prueba DEMO-001](../evaluator/INSTALACION-PI5.md)
+- [Cómo funciona la evaluación](evaluador.md): flujo de una entrega, rúbrica 70/30 y qué ve el docente.
+- [Instalación en la Pi 5 y prueba DEMO-001](../evaluator/INSTALACION-PI5.md): requisitos, preparar la Pi (Docker, gVisor, cgroups), secretos, diagnóstico, operación 24/7 y problemas frecuentes.
 - Variables del evaluador: [`evaluator/.env.example`](../evaluator/.env.example)
 
 > macOS usa ejecutables Mach-O, no ELF: el ensamblador ARM64 de los ejercicios (`evaluator/fixtures/*.s`) se ensambla y ejecuta en Linux AArch64, no en la Mac.

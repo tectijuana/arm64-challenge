@@ -1,5 +1,59 @@
 # Instalación y actualización en Raspberry Pi 5
 
+Esta guía deja una Raspberry Pi 5 física funcionando como evaluador del portal. Para entender qué hace el evaluador antes de instalarlo, lee [cómo funciona la evaluación](../docs/evaluador.md).
+
+## Requisitos
+
+- Raspberry Pi 5 con **Raspberry Pi OS de 64 bits** (`uname -m` debe dar `aarch64`), acceso `sudo` y red con salida TCP 443. No se abre ningún puerto de entrada.
+- Acceso de **propietario** al portal publicado, para obtener el token de servicio y guardar el secreto del evaluador (sección 2).
+- Una Mac o PC con terminal privada para generar el token del evaluador (`openssl rand -hex 32`).
+- Tiempo: la preparación de la sección 0 y la construcción de las imágenes de la sección 1 tardan varios minutos.
+
+El flujo completo es: **0** preparar la Pi → **1** construir imágenes y diagnosticar → **2** instalar y configurar secretos → **3** diagnosticar HTTPS → **4** probar DEMO-001 → **5** dejarla en operación. Al final hay una tabla de [problemas frecuentes](#problemas-frecuentes).
+
+## 0. Preparar la Pi (una sola vez)
+
+> Los comandos de esta sección siguen la documentación oficial de Docker y gVisor. Valídalos en tu Pi; si una URL o paquete cambió, prevalece la documentación oficial.
+
+**Sistema al día y Git:**
+
+```bash
+sudo apt update && sudo apt full-upgrade -y
+sudo apt install -y git curl ca-certificates gnupg python3
+```
+
+**Docker.** Descarga el script oficial, revísalo y ejecútalo:
+
+```bash
+curl -fsSL https://get.docker.com -o get-docker.sh
+less get-docker.sh
+sudo sh get-docker.sh
+sudo systemctl enable --now docker
+```
+
+**gVisor (`runsc`)**, el runtime que aísla el código de los estudiantes, registrado en Docker:
+
+```bash
+curl -fsSL https://gvisor.dev/archive.key | sudo gpg --dearmor -o /usr/share/keyrings/gvisor-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" | sudo tee /etc/apt/sources.list.d/gvisor.list >/dev/null
+sudo apt update && sudo apt install -y runsc
+sudo runsc install
+sudo systemctl restart docker
+sudo docker run --rm --runtime=runsc hello-world
+```
+
+`runsc install` agrega el runtime a `/etc/docker/daemon.json` **sin argumentos adicionales**; el worker rechaza un `runsc` con `runtimeArgs`. No cambies esa entrada.
+
+**Límites de memoria (cgroups v2).** Revisa que el controlador `memory` esté activo:
+
+```bash
+grep -w memory /sys/fs/cgroup/cgroup.controllers
+```
+
+Si no imprime nada, edita `/boot/firmware/cmdline.txt` (es **una sola línea**: agrega al final, separado por un espacio, sin saltos de línea) `cgroup_enable=memory cgroup_memory=1` y reinicia con `sudo reboot`. Si después `docker info` advierte que no hay soporte de límite de swap, agrega también `swapaccount=1`.
+
+Continúa con la sección 1, cuyo primer bloque verifica que todo quedó bien.
+
 ## 1. Verificar el host y construir las dos imágenes
 
 En la Pi, clona el repositorio (si falta Git: `sudo apt install -y git`) y entra al directorio `evaluator`. Si ya lo clonaste antes, el mismo comando lo actualiza con `git pull`:
@@ -58,6 +112,8 @@ Los dos secretos tienen propósitos independientes:
 - `ARM64_SITES_SERVICE_TOKEN` es el token de servicio del Site **ARM64 Challenge — TecNM**, disponible para el propietario mediante el acceso de servicio de Sites. Es el valor `siwc_bypass_bearer_token` del proyecto. En el archivo se guarda el valor sin el prefijo `Bearer`. Limita su uso al dominio del proyecto.
 - `ARM64_EVALUATOR_TOKEN` es un valor aleatorio independiente. Genéralo en un entorno local privado con `openssl rand -hex 32`. Guárdalo también como secreto de ejecución `ARM64_EVALUATOR_TOKEN` en la configuración de Sites del proyecto y publica la versión Fix 3.3 con la revisión nueva de secretos. Usa el mismo valor en `evaluator.env`. Si existe un token reservado para el diagnóstico de publicación, reemplázalo por el que quedará custodiado en la Pi.
 
+`ARM64_SITE_URL` ya apunta al dominio del portal del curso. Si publicas el portal en otro dominio, cámbialo por el origen HTTPS nuevo (sin ruta final). Los dos tokens son secretos: nunca los pegues en el repositorio, en capturas ni en mensajes; el archivo `evaluator.env` debe quedar con permisos `0600`.
+
 El acceso al socket Docker lo tiene la cuenta de servicio del host, que es privilegiada frente a Docker. Los contenedores de ejecución reciben cero montajes del host y cero secretos. La unidad requiere salida TCP 443 al Site y resolución DNS normal. Su configuración no publica puertos.
 
 ## 3. Diagnosticar HTTPS desde la Pi
@@ -109,3 +165,21 @@ sudo journalctl -u tecnm-arm64-evaluator.service -n 80 --no-pager
 ```
 
 Para pausar nuevas reservas, guarda vacío el campo de folios. Para detener el worker, usa `sudo systemctl stop tecnm-arm64-evaluator.service`. Una reserva que ya salió puede finalizar mientras está vigente. Conserva el archivo privado de entorno y los respaldos locales al actualizar. Un worker Fix 3.2 requiere el protocolo anterior y no es compatible con este Site Fix 3.3.
+
+
+## Problemas frecuentes
+
+| Síntoma | Causa probable y qué hacer |
+| --- | --- |
+| `docker info` no muestra `runsc` en `Runtimes` | Falta registrar gVisor. Ejecuta `sudo runsc install && sudo systemctl restart docker` (sección 0). |
+| El worker dice `runtime runsc sin argumentos alternativos requerido` | `/etc/docker/daemon.json` tiene `runtimeArgs` en `runsc`. Déjalo como lo dejó `runsc install`, sin argumentos. |
+| `grep -w memory /sys/fs/cgroup/cgroup.controllers` no imprime nada | Activa el controlador en `/boot/firmware/cmdline.txt` y reinicia (sección 0). |
+| `ARM64_IMAGE debe contener el ID sha256 de una imagen local` | `ARM64_IMAGE` está vacío o no es el ID. Imprímelo con el `printf 'ARM64_IMAGE=%s\n' "$binutils_image"` de la sección 2 y cópialo en `evaluator.env`. |
+| `ARM64_PIDS_LIMIT debe estar entre 32 y 256` | Corrige el valor en `evaluator.env`. |
+| El servicio no arranca en una máquina que no es Pi | La unidad exige `ConditionArchitecture=arm64`. Instálala solo en la Pi. |
+| El diagnóstico HTTPS devuelve 401 aun con tokens | El token del evaluador de `evaluator.env` no coincide con el secreto `ARM64_EVALUATOR_TOKEN` del Site, o el Site no se republicó después de guardarlo. Vuelve a guardarlos iguales. |
+| El diagnóstico HTTPS no llega al Site | Revisa DNS, la hora de la Pi y que el token de servicio esté sin el prefijo `Bearer` y corresponda al dominio de `ARM64_SITE_URL`. |
+| El portal muestra "Evaluador desconectado" | El estado pierde vigencia a los 90 s sin confirmación. Revisa `sudo systemctl status tecnm-arm64-evaluator.service` y `sudo journalctl -u tecnm-arm64-evaluator.service -n 80 --no-pager`. |
+| Las entregas se quedan en cola | Revisa en **Conexión ARM64** que el evaluador esté conectado y que la evaluación estudiantil esté habilitada, o que el folio esté autorizado en el piloto. Las entregas fuera de esa autorización esperan en cola. |
+| Un resultado se rechaza con HTTP 409 | La reserva venció (dura 180 s) o ya se cerró con otro reporte. Es esperado en la prueba DEMO-001; en operación normal el sitio reasigna la entrega en la siguiente solicitud. |
+| Actualizar el worker | `git -C arm64-challenge pull`, repite la sección 2 (conserva `evaluator.env` y respalda la versión anterior) y vuelve a correr el diagnóstico de la sección 1. |

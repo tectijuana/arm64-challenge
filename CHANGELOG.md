@@ -19,6 +19,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - `docs/wrangler-cloudflare.md`: la sección 5 describe cómo usa Wrangler este proyecto (configuración generada en `dist/server/wrangler.json`, sin `wrangler.jsonc`).
 - `evaluator/INSTALACION-PI5.md`: la instalación y actualización en la Pi usan `git clone` / `git pull` en lugar del ZIP de la versión Fix 3.3.
 
+- `evaluator/INSTALACION-PI5.md`: sección de requisitos, sección 0 para preparar la Pi (Docker, gVisor/`runsc`, cgroups), aviso sobre `ARM64_SITE_URL` y tabla de problemas frecuentes.
+- `docs/evaluador.md` reescrito: flujo de una entrega, qué se evalúa, rúbrica 70/30, panel docente y seguridad.
+- Promedio general sobre 40 ejercicios (`lib/overall-grade.ts`, panel en el inicio del estudiante).
+
 ### Eliminado
 
 - CI de GitHub Actions y Dependabot (el CI es interno).

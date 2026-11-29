@@ -12,7 +12,7 @@ Todas las llamadas del evaluador son POST JSON por HTTPS con dos encabezados.
 | `Authorization: Bearer <token del evaluador>` | La aplicación verifica su credencial de servidor mediante comparación en tiempo constante. |
 | `Content-Type: application/json` | Representación de la solicitud. |
 
-El token de servicio no otorga identidad de docente y la aplicación conserva su autorización adicional por ruta. Los datos privados no se entregan a solicitudes anónimas. La prueba del dominio publicado, realizada desde el entorno de trabajo, se registra en [el reporte](REPORTE-FIX-3.3.md).
+El token de servicio no otorga identidad de docente y la aplicación conserva su autorización adicional por ruta. Los datos privados no se entregan a solicitudes anónimas. La prueba del dominio publicado, realizada desde el entorno de trabajo, se registra en el reporte.
 
 | Ruta | Contrato Fix 3.3 |
 | --- | --- |

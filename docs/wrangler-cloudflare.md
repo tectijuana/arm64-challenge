@@ -58,23 +58,13 @@ Estos comandos corresponden a un entorno de Cloudflare con los permisos correspo
 | KV           | Amazon DynamoDB               |
 | Workers Logs | Amazon CloudWatch             |
 
-## **5. ¿Qué significa para tu proyecto ARM64 Challenge — TecNM?**
+## **5. Wrangler en este proyecto**
 
-Es particularmente importante para tu proyecto de exportar las aplicaciones de ChatGPT Sites hacia código abierto en GitHub.
+El portal usa Cloudflare Workers con dos enlaces (*bindings*) declarados en `.openai/hosting.json`: `DB` (D1) y `BUCKET` (R2). En local, Wrangler emula ambos servicios (ver [instalación](instalacion.md)).
 
-La presencia de Wrangler indica que probablemente existe una configuración orientada a Cloudflare, mediante archivos como:
+Este proyecto **no incluye `wrangler.jsonc`**: la configuración de Wrangler se genera al compilar, en `dist/server/wrangler.json` (`npm run build`). Las migraciones SQL están en `drizzle/`.
 
-- `wrangler.json`
-- `wrangler.jsonc`
-- `wrangler.toml`
-- `package.json`
-- Archivos de migración SQL.
-
-Esto abre la posibilidad de migrar tu aplicación a una cuenta independiente de Cloudflare, conservando potencialmente la comunicación HTTPS con tu Raspberry Pi 5 como evaluador externo.
-
-Incluso podría resultar más sencillo migrarla a Cloudflare que adaptar toda su arquitectura a AWS EC2.
-
-**La ventaja es que no necesariamente tienes que reconstruir la aplicación desde cero.** Sin embargo, no he inspeccionado el código fuente de tu proyecto para confirmar sus dependencias específicas ni su portabilidad fuera de OpenAI.
+Llevar el portal a una cuenta propia de Cloudflare es posible en principio (mismos bindings `DB` y `BUCKET`, migraciones de `drizzle/`), pero requiere crear la configuración de despliegue y **no está probado ni documentado en este repositorio**. Conservar la comunicación HTTPS con el evaluador en la Raspberry Pi 5 exigiría además actualizar `ARM64_SITE_URL` en `evaluator/.env.example`.
 
 ## **Documentación oficial**
 
@@ -82,7 +72,3 @@ Incluso podría resultar más sencillo migrarla a Cloudflare que adaptar toda su
 - [Configuración de Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Repositorio oficial de Wrangler en GitHub](https://github.com/cloudflare/workers-sdk)
 - [Documentación de ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)
-
-## **Autor**
-
-René Solis R. ([@IoTeacher](https://github.com/IoTeacher)) · Licencia [MIT](../LICENSE)

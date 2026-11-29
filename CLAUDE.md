@@ -7,7 +7,7 @@ Portal académico **ARM64 Challenge — TecNM** (Lenguajes de Interfaz): asigna,
 - Web: Vinext (Next.js sobre Vite) + React 19 + Tailwind/shadcn, en Cloudflare Workers.
 - Datos: D1 (SQLite) vía Drizzle (`db/`, `drizzle/`), R2 para archivos.
 - Evaluador: Python (`evaluator/`) en Raspberry Pi 5 nativa AArch64; contrato HTTPS en `evaluator/contracts-v1.json` y `lib/contracts.ts`. Ejercicios de prueba en `evaluator/fixtures/*.s` (algunos fallan a propósito).
-- Banco de ejercicios: `data/bank.json`. Docs: `README.md`, `EVALUADOR.md`, `ASISTENTE-ARM64.md`, `docs/`.
+- Banco de ejercicios: `data/bank.json`. Docs: `README.md` y `docs/` (instalación, evaluador, asistente, Wrangler, starter).
 
 ## Comandos
 

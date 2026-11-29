@@ -17,6 +17,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - La documentación se reorganiza en `docs/`: `EVALUADOR.md` → `docs/evaluador.md`, `ASISTENTE-ARM64.md` → `docs/asistente-arm64.md`, y el README del starter pasa a `docs/sites-starter.md` como referencia en inglés.
 - `.gitignore` conserva `evaluator/.env.example` (excepción `!.env.example`).
 - `docs/wrangler-cloudflare.md`: la sección 5 describe cómo usa Wrangler este proyecto (configuración generada en `dist/server/wrangler.json`, sin `wrangler.jsonc`).
+- `evaluator/INSTALACION-PI5.md`: la instalación y actualización en la Pi usan `git clone` / `git pull` en lugar del ZIP de la versión Fix 3.3.
 
 ### Eliminado
 

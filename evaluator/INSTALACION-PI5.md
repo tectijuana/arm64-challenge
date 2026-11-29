@@ -2,11 +2,11 @@
 
 ## 1. Verificar el host y construir las dos imágenes
 
-Desde el directorio donde se guardó el ZIP, en la Pi:
+En la Pi, clona el repositorio (si falta Git: `sudo apt install -y git`) y entra al directorio `evaluator`. Si ya lo clonaste antes, el mismo comando lo actualiza con `git pull`:
 
 ```bash
-unzip ARM64-Evaluador-Pi5-Fix-3.3.zip -d arm64-fix33
-cd arm64-fix33/evaluator
+git clone https://github.com/tectijuana/arm64-challenge || git -C arm64-challenge pull
+cd arm64-challenge/evaluator
 uname -m
 getconf PAGESIZE
 grep -w memory /sys/fs/cgroup/cgroup.controllers

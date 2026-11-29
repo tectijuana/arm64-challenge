@@ -8,12 +8,12 @@ Al participar aceptas el [Código de Conducta](CODE_OF_CONDUCT.md).
 
 1. Busca en los [issues](https://github.com/tectijuana/arm64-challenge/issues) si ya existe lo que quieres reportar o proponer.
 2. Haz un fork y crea una rama: `git checkout -b tipo/descripcion-corta` (ej. `fix/syscall-write`).
-3. Haz tus cambios y verifica `npm run lint` y las pruebas (`node scripts/test-academic.mjs`, `node scripts/test-evaluator.mjs`).
+3. Haz tus cambios y verifica que el portal arranque con `docker compose up --build` y que pasen las pruebas (ver [docs/instalacion.md](docs/instalacion.md#pruebas)).
 4. Haz commit con mensajes claros (ver abajo) y abre un Pull Request.
 
 ## Entorno
 
-- Portal: Node.js `>=22.13.0`; `npm run install:ci` y `npm run dev` (o `docker compose up --build`, ver [docs/instalacion.md](docs/instalacion.md)).
+- Portal: solo Docker con Compose (`docker compose up --build`); ver [docs/instalacion.md](docs/instalacion.md).
 - Evaluador y ensamblador: AArch64 Linux (Raspberry Pi OS 64-bit, o VM/contenedor Linux arm64) con `as`, `ld`, `gdb`. En macOS no se puede ensamblar/ejecutar (Mach-O ≠ ELF).
 - Usa solo datos sintéticos; nunca subas credenciales, `.env*` ni archivos de estudiantes.
 

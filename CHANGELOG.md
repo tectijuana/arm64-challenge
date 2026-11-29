@@ -10,7 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Licencia MIT, `CITATION.cff` y avisos de terceros.
 - Comunidad: `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, plantillas de issues y pull requests, `CODEOWNERS`.
 - Configuración del repo: `.editorconfig`, `.gitattributes`, `CLAUDE.md`.
-- Documentación en español: README con bienvenida y mapa de documentación, `docs/instalacion.md` (Docker Compose y Node.js, pruebas, problemas frecuentes), guía de Wrangler/Cloudflare y diagrama de arquitectura.
+- Documentación en español: README con bienvenida y mapa de documentación, `docs/instalacion.md` (solo Docker Compose: instalación, operación, pruebas y problemas frecuentes), guía de Wrangler/Cloudflare y diagrama de arquitectura.
 
 ### Cambiado
 

@@ -51,13 +51,13 @@ docker compose up --build
 
 Cuando veas `Local: http://localhost:5173/`, abre <http://localhost:5173/>. El portal arranca con una **cuenta docente ficticia** (`seedy@sites.test`) y una base de datos local vacía: no necesitas cuentas ni credenciales.
 
-¿Prefieres Node.js sin Docker, o necesitas la salida esperada, las pruebas o el reinicio de datos? Consulta la **[guía de instalación](docs/instalacion.md)**.
+¿Necesitas la salida esperada, las pruebas, cómo reiniciar los datos o actualizar? Consulta la **[guía de instalación](docs/instalacion.md)**.
 
 ## Mapa de la documentación
 
 | Quiero… | Lee |
 | --- | --- |
-| Instalar y ejecutar el portal (Docker o Node) | [docs/instalacion.md](docs/instalacion.md) |
+| Instalar y ejecutar el portal (Docker) | [docs/instalacion.md](docs/instalacion.md) |
 | Entender cómo se evalúan las entregas | [docs/evaluador.md](docs/evaluador.md) |
 | Instalar el evaluador en la Raspberry Pi 5 | [evaluator/INSTALACION-PI5.md](evaluator/INSTALACION-PI5.md) |
 | Conocer el contrato de las APIs entre portal y evaluador | [evaluator/APIS-SITES.md](evaluator/APIS-SITES.md) |

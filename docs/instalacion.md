@@ -1,17 +1,12 @@
 # Guía de instalación
 
-Dos formas de ejecutar el portal en tu computadora. Ambas usan datos ficticios y emulan D1 y R2 localmente; no tocan producción ni la Raspberry Pi.
+El portal se ejecuta **solo con Docker**: no necesitas instalar Node.js ni dependencias. Usa datos ficticios y emula D1 y R2 localmente; no toca producción ni la Raspberry Pi.
 
-| Opción | Cuándo usarla |
-| --- | --- |
-| [A. Docker Compose](#a-docker-compose-recomendada) | Lo más simple: no instalas Node ni dependencias. |
-| [B. Node.js](#b-nodejs-sin-docker) | Si vas a editar el código y quieres recarga en caliente (HMR). |
+Contenido: [instalar](#instalar) · [operar](#operar) · [pruebas](#pruebas) · [problemas frecuentes](#problemas-frecuentes) · [el evaluador](#el-evaluador-raspberry-pi-5)
 
-Después: [pruebas](#pruebas), [problemas frecuentes](#problemas-frecuentes) y [el evaluador](#el-evaluador-raspberry-pi-5).
+## Instalar
 
-## A. Docker Compose (recomendada)
-
-**Requisitos:** Docker con Compose v2 y ~2 GB libres.
+**Requisitos:** Docker con Compose v2 ([Docker Desktop](https://docs.docker.com/get-docker/) en macOS y Windows) y ~2 GB libres.
 
 ```sh
 git clone https://github.com/tectijuana/arm64-challenge
@@ -26,17 +21,9 @@ La primera vez tarda ~1–2 minutos (construye la imagen). Docker se encarga de:
 3. Aplicar las migraciones `0000`–`0003` en una base D1 local.
 4. Iniciar el servidor de desarrollo.
 
-Abre <http://localhost:5173/>. Solo escucha en `127.0.0.1`: no queda expuesto a tu red.
+Abre <http://localhost:5173/>. Solo escucha en `127.0.0.1`: no queda expuesto a tu red. Entras automáticamente como `seedy@sites.test`.
 
 El panel docente mostrará el **evaluador desconectado** hasta que la instancia reciba un *heartbeat* autenticado de un evaluador de prueba. Es lo esperado en una instalación local sin Raspberry Pi; las entregas ficticias quedan en cola.
-
-El estado (D1 y R2 locales) persiste en el volumen `arm64-challenge-local_state`.
-
-```sh
-docker compose up            # volver a iniciar, conservando los datos
-docker compose down          # detener
-docker compose down -v       # detener y borrar los datos locales
-```
 
 <details>
 <summary>Salida esperada (resumida)</summary>
@@ -65,49 +52,36 @@ El primer `401` es normal: la sesión local se establece enseguida y las siguien
 
 </details>
 
-## B. Node.js (sin Docker)
+## Operar
 
-**Requisitos:** Node.js `>=22.13.0` y npm. Funciona en Windows, macOS y Linux.
+El estado (D1 y R2 locales) persiste en el volumen `arm64-challenge-local_state`.
 
 ```sh
-git clone https://github.com/tectijuana/arm64-challenge
-cd arm64-challenge
-npm run install:ci                                  # instalación con el lockfile (npm ci)
-printf 'ARM64_OWNER_EMAIL=seedy@sites.test\n' > .dev.vars   # cuenta docente de prueba
-npm run dev                                         # http://localhost:5173
+docker compose up            # volver a iniciar, conservando los datos
+docker compose down          # detener
+docker compose down -v       # detener y borrar los datos locales
+git pull && docker compose up --build   # actualizar a la última versión
 ```
-
-- Inicia sesión simulada en <http://localhost:5173/signin-with-chatgpt?return_to=/> (entra como `seedy@sites.test`); cierra con `/signout-with-chatgpt?return_to=/`. Esta sesión solo existe en desarrollo local.
-- Cambia el puerto con `npm run dev -- --port 4000`.
-- Las migraciones de D1 se aplican con Wrangler; el procedimiento está en [docs/sites-starter.md](sites-starter.md#local-d1-migrations) (en inglés). Con Docker se aplican solas.
-
-Otros comandos:
-
-| Comando | Qué hace |
-| --- | --- |
-| `npm run build` | Compila el artefacto desplegable en `dist/`. |
-| `npm start` | Sirve el build con Wrangler local (D1/R2 emulados). |
-| `npm run lint` | Revisa el código con ESLint. |
-| `npm run db:generate` | Genera migraciones Drizzle tras cambiar `db/schema.ts`. |
 
 ## Pruebas
 
-Las pruebas de aceptación locales usan datos ficticios (`owner@example.test`, `student@example.test`) y leen el build de `dist/`:
+Las pruebas de aceptación usan datos ficticios (`owner@example.test`, `student@example.test`). Con el contenedor en marcha, en otra terminal:
 
 ```sh
-npm run build
-node scripts/test-academic.mjs      # portal: asignaciones, entregas, folios, comprobantes
-node scripts/test-evaluator.mjs     # protocolo del evaluador: cola, leases, reintentos
+docker compose exec portal node scripts/test-academic.mjs     # portal: asignaciones, entregas, folios, comprobantes
+docker compose exec portal node scripts/test-evaluator.mjs    # protocolo del evaluador: cola, leases, reintentos
 ```
+
+Cada prueba termina con una línea `PASS: ...` si todo está bien.
 
 ## Problemas frecuentes
 
 | Síntoma | Qué hacer |
 | --- | --- |
-| El puerto `5173` está ocupado | Detén el otro proceso, o usa `npm run dev -- --port 4000` (Node). |
+| El puerto `5173` está ocupado | Detén el otro proceso, o cambia en `compose.yaml` el mapeo a `"127.0.0.1:4000:5173"` y abre `http://localhost:4000/`. |
 | Quiero empezar con la base vacía | `docker compose down -v` y vuelve a levantar. |
-| `npm` indica que no puede escribir su caché | Define otra ruta: `npm_config_cache=/ruta/escribible npm run install:ci`. |
 | El `401` inicial en el log | Es normal; ver la salida esperada. |
+| Docker indica que no puede conectar con el demonio | Abre Docker Desktop (o inicia el servicio de Docker) y reintenta. |
 
 ## El evaluador (Raspberry Pi 5)
 

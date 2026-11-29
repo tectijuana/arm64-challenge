@@ -12,13 +12,13 @@ Portal académico **ARM64 Challenge — TecNM** (Lenguajes de Interfaz): asigna,
 ## Comandos
 
 ```sh
-npm run install:ci   # dependencias
-npm run dev          # desarrollo (vinext, :5173, loopback)
-npm run build        # compila a dist/
-npm start            # sirve el build con wrangler local
-npm run lint
-node scripts/test-academic.mjs ; node scripts/test-evaluator.mjs   # pruebas
+docker compose up --build                                    # portal en http://localhost:5173
+docker compose exec portal node scripts/test-academic.mjs    # pruebas (con el contenedor en marcha)
+docker compose exec portal node scripts/test-evaluator.mjs
+docker compose down -v                                       # detener y borrar datos locales
 ```
+
+Solo se usa Docker; no se instala Node en el host.
 
 ## Reglas
 

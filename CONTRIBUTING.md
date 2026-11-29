@@ -40,7 +40,6 @@ docs: aclara instalación del evaluador en la Pi
 - Un cambio lógico por PR.
 - Describe qué cambia y por qué; enlaza el issue (`Closes #N`).
 - Incluye cómo lo probaste (equipo, versión de SO).
-- El CI debe pasar.
 
 ## Integridad académica
 

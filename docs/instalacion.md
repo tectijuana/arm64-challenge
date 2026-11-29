@@ -70,9 +70,10 @@ Las pruebas de aceptación usan datos ficticios (`owner@example.test`, `student@
 ```sh
 docker compose exec portal node scripts/test-academic.mjs     # portal: asignaciones, entregas, folios, comprobantes
 docker compose exec portal node scripts/test-evaluator.mjs    # protocolo del evaluador: cola, leases, reintentos
+docker compose exec portal node scripts/test-overall.mjs      # promedio general sobre 40 ejercicios
 ```
 
-Cada prueba termina con una línea `PASS: ...` si todo está bien.
+Las pruebas del portal y del evaluador terminan con una línea `PASS: ...`; la del promedio imprime `OK 11/11`. Cualquier fallo termina con código distinto de cero.
 
 ## Problemas frecuentes
 

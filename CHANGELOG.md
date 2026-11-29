@@ -21,7 +21,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 - `evaluator/INSTALACION-PI5.md`: sección de requisitos, sección 0 para preparar la Pi (Docker, gVisor/`runsc`, cgroups), aviso sobre `ARM64_SITE_URL` y tabla de problemas frecuentes.
 - `docs/evaluador.md` reescrito: flujo de una entrega, qué se evalúa, rúbrica 70/30, panel docente y seguridad.
-- Promedio general sobre 40 ejercicios (`lib/overall-grade.ts`, panel en el inicio del estudiante).
+- Promedio general sobre 40 ejercicios (`lib/overall-grade.ts`, panel en el inicio del estudiante) y su prueba `scripts/test-overall.mjs`.
 
 ### Eliminado
 

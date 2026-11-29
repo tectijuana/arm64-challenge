@@ -15,6 +15,7 @@ Portal académico **ARM64 Challenge — TecNM** (Lenguajes de Interfaz): asigna,
 docker compose up --build                                    # portal en http://localhost:5173
 docker compose exec portal node scripts/test-academic.mjs    # pruebas (con el contenedor en marcha)
 docker compose exec portal node scripts/test-evaluator.mjs
+docker compose exec portal node scripts/test-overall.mjs     # promedio general
 docker compose down -v                                       # detener y borrar datos locales
 ```
 

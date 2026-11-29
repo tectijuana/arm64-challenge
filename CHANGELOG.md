@@ -6,7 +6,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Agregado
 
-- Código fuente del portal ARM64 Challenge — TecNM (Vinext, D1/R2, evaluador Python).
-- Documentación: CODE_OF_CONDUCT, CONTRIBUTING, SECURITY, CITATION, guía de instalación con Docker y Node, evaluador, Wrangler y referencia del starter (`docs/`).
-- Plantillas de issues y pull requests.
-- `.editorconfig` y `.gitattributes`.
+- Código fuente del portal ARM64 Challenge — TecNM: Vinext, Cloudflare D1/R2 con Drizzle, banco de ejercicios y evaluador Python para Raspberry Pi 5.
+- Licencia MIT, `CITATION.cff` y avisos de terceros.
+- Comunidad: `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, plantillas de issues y pull requests, `CODEOWNERS`.
+- Configuración del repo: `.editorconfig`, `.gitattributes`, `CLAUDE.md`.
+- Documentación en español: README con bienvenida y mapa de documentación, `docs/instalacion.md` (Docker Compose y Node.js, pruebas, problemas frecuentes), guía de Wrangler/Cloudflare y diagrama de arquitectura.
+
+### Cambiado
+
+- La documentación se reorganiza en `docs/`: `EVALUADOR.md` → `docs/evaluador.md`, `ASISTENTE-ARM64.md` → `docs/asistente-arm64.md`, y el README del starter pasa a `docs/sites-starter.md` como referencia en inglés.
+- `.gitignore` conserva `evaluator/.env.example` (excepción `!.env.example`).
+- `docs/wrangler-cloudflare.md`: la sección 5 describe cómo usa Wrangler este proyecto (configuración generada en `dist/server/wrangler.json`, sin `wrangler.jsonc`).
+
+### Eliminado
+
+- CI de GitHub Actions y Dependabot (el CI es interno).
+- `corrida.md`: su contenido pasó a `docs/instalacion.md` como salida esperada.
+- Enlace a `REPORTE-FIX-3.3.md` en `evaluator/APIS-SITES.md` (archivo no incluido en el repo).

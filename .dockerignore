@@ -1,0 +1,9 @@
+.git
+.wrangler
+.sites-runtime
+.vinext
+.openai/*.local*
+.env*
+.dev.vars*
+dist
+node_modules

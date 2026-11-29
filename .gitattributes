@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.s text eol=lf linguist-language=Assembly
+*.S text eol=lf linguist-language=Assembly
+Makefile text eol=lf
+*.png binary
+*.jpg binary

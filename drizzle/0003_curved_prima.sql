@@ -1,0 +1,1 @@
+ALTER TABLE `submissions` ADD `technical_override` integer;

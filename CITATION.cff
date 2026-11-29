@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo con los siguientes metadatos."
+title: "arm64-challenge"
+type: software
+authors:
+  - family-names: "Solis R."
+    given-names: "René"
+    alias: "IoTeacher"
+license: MIT
+repository-code: "https://github.com/tectijuana/arm64-challenge"
+date-released: "2026-11-28"
+keywords:
+  - arm64
+  - aarch64
+  - assembly
+  - raspberry-pi
+  - education

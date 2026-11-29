@@ -1,0 +1,13 @@
+name: arm64-challenge-local
+services:
+  portal:
+    build: .
+    init: true
+    environment:
+      ARM64_LOCAL_DOCKER: "1"
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - state:/app/.wrangler/state
+volumes:
+  state:

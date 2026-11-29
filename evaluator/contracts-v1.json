@@ -1,0 +1,7 @@
+{
+  "C01-P009": {"schema":1,"modes":["function","program"],"symbol":"paridad","inputs":[{"type":"i64"}],"outputs":[{"type":"i64"}],"args":["x0"],"result":["x0"],"limits":{"functional":8,"edge":8,"timeoutMs":1500,"stdout":1024}},
+  "C01-P038": {"schema":1,"modes":["function","program"],"symbol":"pulgadas","inputs":[{"type":"i64"}],"outputs":[{"type":"scaled","scale":2,"text":"integer"}],"args":["x0"],"result":["x0"],"limits":{"functional":8,"edge":8,"timeoutMs":1500,"stdout":1024}},
+  "C01-P066": {"schema":1,"modes":["function","program"],"symbol":"ordenar_tres","inputs":[{"type":"i64"},{"type":"i64"},{"type":"i64"}],"outputs":[{"type":"i64"},{"type":"i64"},{"type":"i64"}],"args":["x0","x1","x2"],"result":"buffer:x3","limits":{"functional":8,"edge":8,"timeoutMs":1500,"stdout":1024}},
+  "C01-P060": {"schema":1,"modes":["function","program"],"symbol":"factorial","inputs":[{"type":"i64"}],"outputs":[{"type":"i64"}],"args":["x0"],"result":["x0"],"limits":{"functional":8,"edge":8,"timeoutMs":1500,"stdout":1024}},
+  "C12-P001": {"schema":1,"modes":["function","program"],"symbol":"buscar","inputs":[{"type":"i64_array","max":1024},{"type":"i64"}],"outputs":[{"type":"i64"}],"args":["x0/x1","x2"],"result":["x0"],"limits":{"functional":8,"edge":8,"timeoutMs":1500,"stdout":1024}}
+}

@@ -1,0 +1,27 @@
+[Unit]
+Description=Evaluador ARM64 TecNM (piloto DEMO-001)
+Wants=network-online.target
+Requires=docker.service
+After=network-online.target docker.service
+ConditionArchitecture=arm64
+
+[Service]
+Type=simple
+User=tecnm-arm64
+Group=tecnm-arm64
+SupplementaryGroups=docker
+WorkingDirectory=/opt/tecnm-arm64/evaluator
+EnvironmentFile=/etc/tecnm-arm64/evaluator.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -u /opt/tecnm-arm64/evaluator/worker.py
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0077
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

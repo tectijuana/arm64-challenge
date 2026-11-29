@@ -28,6 +28,8 @@ La primera vez tarda ~1–2 minutos (construye la imagen). Docker se encarga de:
 
 Abre <http://localhost:5173/>. Solo escucha en `127.0.0.1`: no queda expuesto a tu red.
 
+El panel docente mostrará el **evaluador desconectado** hasta que la instancia reciba un *heartbeat* autenticado de un evaluador de prueba. Es lo esperado en una instalación local sin Raspberry Pi; las entregas ficticias quedan en cola.
+
 El estado (D1 y R2 locales) persiste en el volumen `arm64-challenge-local_state`.
 
 ```sh

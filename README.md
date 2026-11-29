@@ -21,9 +21,10 @@ Está pensado para dos públicos:
 
 ## ¿Qué hace el portal?
 
+- **Ocho jornadas de cinco ejercicios** de ensamblador ARM64, tomados de un banco de problemas.
 - **Docentes:** asignan ejercicios del banco por jornada, administran la convocatoria y revisan entregas, comprobantes e historial.
 - **Alumnos:** entregan su programa `.s`, reciben un folio con comprobante en PDF y consultan su calificación.
-- **Evaluación técnica real:** una **Raspberry Pi 5** nativa AArch64 ensambla, enlaza y ejecuta cada entrega en un entorno aislado (Docker + gVisor) y devuelve el resultado al portal por HTTPS.
+- **Evaluación técnica real:** una **Raspberry Pi 5** nativa AArch64 ensambla, enlaza y ejecuta cada entrega en un entorno aislado (Docker + gVisor) y devuelve el resultado al portal. El evaluador es quien inicia toda la comunicación HTTPS: toma trabajos de una cola y reporta resultados.
 - **Rúbrica 70/30:** la parte técnica la califica el evaluador Linux; la parte documental, el docente.
 
 ## Arquitectura
